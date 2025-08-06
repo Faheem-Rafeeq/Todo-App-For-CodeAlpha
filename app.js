@@ -16,34 +16,28 @@ btn.addEventListener("click", function submit() {
 
 
 const del = (index) => {
-      arr.splice(index , 1)
+      arr.splice(index, 1)
       render()
 }
 
 const edit = (index) => {
-      const editedvalue = prompt("enter value");
+      const editedvalue = prompt("Enter Updated Value");
       const editedFix = editedvalue.charAt(0).toUpperCase() + editedvalue.slice(1).toLowerCase()
-      arr.splice(index, 1 , editedFix)
+      arr.splice(index, 1, editedFix)
       render()
 }
 
 function handleCheck(index) {
       const title = document.getElementById(`title-${index}`);
-            const checkbox = document.getElementById(`checkbox-${index}`);
-
-
+      const checkbox = document.getElementById(`checkbox-${index}`);
+      
       if (checkbox.checked) {
             title.style.color = "gray";
-
-      }
-
+      }  
       else {
             title.style.textDecoration = "none";
             title.style.color = "white";
-
-      }
-}
-
+      }}
 
 function render() {
       div.innerHTML = ""
@@ -54,10 +48,7 @@ function render() {
            <button onclick="del(${index})">Delete</button>
           <button onclick="edit(${index})">Edit</button>
           <input  id="checkbox-${index}" class="checkbox"  onclick="handleCheck(${index})" type="checkbox">
-
-
-
-            </div>`
+           </div>`
       })
 }
 
